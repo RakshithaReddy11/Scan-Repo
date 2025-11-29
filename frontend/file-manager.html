@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Manager - Scan Repo</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      padding: 20px; 
+      background: #f5f5f5;
+    }
+    .container { 
+      max-width: 1200px; 
+      margin: 0 auto; 
+      background: white; 
+      padding: 20px; 
+      border-radius: 8px; 
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .folder { 
+      border: 1px solid #ddd; 
+      margin: 10px 0; 
+      border-radius: 8px; 
+      overflow: hidden;
+    }
+    .folder-header { 
+      background: #0077b6; 
+      color: white; 
+      padding: 15px; 
+      cursor: pointer; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center;
+    }
+    .folder-header:hover { 
+      background: #023e8a; 
+    }
+    .folder-content { 
+      padding: 15px; 
+      display: none;
+    }
+    .folder-content.open { 
+      display: block; 
+    }
+    .file-item { 
+      padding: 10px; 
+      border-bottom: 1px solid #eee; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center;
+    }
+    .file-item:last-child { 
+      border-bottom: none; 
+    }
+    .file-icon { 
+      margin-right: 10px; 
+      font-size: 1.2em;
+    }
+    .file-info { 
+      flex: 1;
+    }
+    .file-actions { 
+      display: flex; 
+      gap: 10px;
+    }
+    button { 
+      padding: 5px 10px; 
+      border: none; 
+      border-radius: 4px; 
+      cursor: pointer; 
+      font-size: 0.9em;
+    }
+    .btn-download { 
+      background: #28a745; 
+      color: white;
+    }
+    .btn-download-all { 
+      background: #0077b6; 
+      color: white;
+    }
+    .btn-delete { 
+      background: #dc3545; 
+      color: white;
+    }
+    .stats { 
+      background: #e9ecef; 
+      padding: 15px; 
+      border-radius: 8px; 
+      margin-bottom: 20px;
+    }
+    .search-box { 
+      width: 100%; 
+      padding: 10px; 
+      border: 1px solid #ddd; 
+      border-radius: 4px; 
+      margin-bottom: 20px;
+    }
+    .no-files { 
+      text-align: center; 
+      color: #666; 
+      padding: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📁 File Manager - Scan Repo</h1>
+    
+    <div class="stats" id="stats">
+      <h3>Storage Statistics</h3>
+      <div id="statsContent">Loading...</div>
+    </div>
+    
+    <input type="text" class="search-box" id="searchBox" placeholder="Search patients or files...">
+    
+    <div id="folderStructure">
+      <div class="no-files">Loading folder structure...</div>
+    </div>
+  </div>
+
+  <!-- Load scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/local-storage-service.js"></script>
+
+  <script>
+    let folderStructure = {};
+    
+    function loadFolderStructure() {
+      if (!window.localStorageService) {
+        document.getElementById('folderStructure').innerHTML = 
+          '<div class="no-files">Local Storage Service not available</div>';
+        return;
+      }
+      
+      // Load stats
+      const stats = window.localStorageService.getStorageStats();
+      document.getElementById('statsContent').innerHTML = `
+        <p><strong>Total Scans:</strong> ${stats.totalScans}</p>
+        <p><strong>Total Size:</strong> ${stats.totalSizeMB} MB</p>
+        <p><strong>Total Patients:</strong> ${Object.keys(window.localStorageService.getScansByPatient()).length}</p>
+      `;
+      
+      // Load folder structure
+      folderStructure = window.localStorageService.getFolderStructure();
+      renderFolderStructure();
+    }
+    
+    function renderFolderStructure(searchTerm = '') {
+      const container = document.getElementById('folderStructure');
+      
+      if (Object.keys(folderStructure).length === 0) {
+        container.innerHTML = '<div class="no-files">No files found. Upload some scans to see them here.</div>';
+        return;
+      }
+      
+      let html = '';
+      
+      Object.keys(folderStructure).forEach(folderName => {
+        const folder = folderStructure[folderName];
+        
+        // Filter by search term
+        if (searchTerm && !folder.email.toLowerCase().includes(searchTerm.toLowerCase()) && 
+            !folder.name.toLowerCase().includes(searchTerm.toLowerCase())) {
+          return;
+        }
+        
+        html += `
+          <div class="folder">
+            <div class="folder-header" onclick="toggleFolder('${folderName}')">
+              <div>
+                <strong>📁 ${folder.name}</strong> (${folder.email})
+                <br><small>${folder.fileCount} file(s)</small>
+              </div>
+              <div>
+                <button class="btn-download-all" onclick="event.stopPropagation(); downloadAllFiles('${folder.email}')">
+                  📥 Download All
+                </button>
+                <span>▼</span>
+              </div>
+            </div>
+            <div class="folder-content" id="folder-${folderName}">
+        `;
+        
+        folder.files.forEach(file => {
+          const fileIcon = file.name.toLowerCase().includes('.pdf') ? '📄' : '🖼️';
+          const fileSize = (file.size / 1024).toFixed(1) + ' KB';
+          
+          html += `
+            <div class="file-item">
+              <div class="file-icon">${fileIcon}</div>
+              <div class="file-info">
+                <strong>${file.title}</strong><br>
+                <small>${file.name} • ${fileSize} • ${new Date(file.uploadedAt).toLocaleDateString()}</small>
+              </div>
+              <div class="file-actions">
+                <button class="btn-download" onclick="downloadFile('${folder.email}', '${file.name}')">
+                  📥 Download
+                </button>
+              </div>
+            </div>
+          `;
+        });
+        
+        html += `
+            </div>
+          </div>
+        `;
+      });
+      
+      container.innerHTML = html || '<div class="no-files">No files match your search.</div>';
+    }
+    
+    function toggleFolder(folderName) {
+      const content = document.getElementById(`folder-${folderName}`);
+      content.classList.toggle('open');
+    }
+    
+    function downloadFile(patientEmail, fileName) {
+      try {
+        const scans = window.localStorageService.getScansByUserId(
+          window.localStorageService.getUserIdByEmail(patientEmail)
+        );
+        
+        const scan = scans.find(s => s.fileName === fileName);
+        if (scan) {
+          const fileLink = window.localStorageService.createDownloadLink(scan);
+          const link = document.createElement('a');
+          link.href = fileLink.url;
+          link.download = `${patientEmail}_${fileName}`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }
+      } catch (error) {
+        console.error('Error downloading file:', error);
+        alert('Error downloading file: ' + error.message);
+      }
+    }
+    
+    function downloadAllFiles(patientEmail) {
+      try {
+        window.localStorageService.downloadPatientFiles(patientEmail);
+      } catch (error) {
+        console.error('Error downloading all files:', error);
+        alert('Error downloading files: ' + error.message);
+      }
+    }
+    
+    // Search functionality
+    document.getElementById('searchBox').addEventListener('input', function(e) {
+      renderFolderStructure(e.target.value);
+    });
+    
+    // Load on page load
+    window.addEventListener('load', function() {
+      setTimeout(loadFolderStructure, 500);
+    });
+  </script>
+</body>
+</html>

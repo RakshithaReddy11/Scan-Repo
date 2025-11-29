@@ -1,0 +1,141 @@
+/* Import Google Fonts first */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* Reset & Font */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-image: url("background_image.png");
+  background-position: left center; 
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 100vh;
+  display: flex;
+  justify-content: flex-end; /* keep it on the right */
+  align-items: center;
+  padding-right: 150px;       /* increased space from right, shifts box slightly left */
+  margin: 0;
+  position: relative;
+}
+
+
+/* Keep form container above background */
+.form-container {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  padding: 40px;
+  border-radius: 15px;
+  width: 450px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  text-align: center;
+  animation: slideUp 0.9s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  margin-bottom: 10px;
+  color: #333;
+  font-weight: 600;
+}
+.subtitle {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+/* Input group */
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 12px 40px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+.input-group input:focus,
+.input-group select:focus {
+  border-color: #4a90e2;
+  outline: none;
+  box-shadow: 0 0 5px rgba(74, 144, 226, 0.4);
+}
+.input-group i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 16px;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: linear-gradient(to right, #4a90e2, #357abd);
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  background: linear-gradient(to right, #357abd, #2c5aa0);
+  transform: translateY(-2px);
+}
+
+/* Error message */
+.error {
+  color: red;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* Success message */
+.success {
+  color: #28a745;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* Forgot password link */
+.forgot-link {
+  color: #4a90e2;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+/* Bottom text */
+p {
+  margin-top: 15px;
+}
+p a {
+  color: #4a90e2;
+  font-weight: 600;
+  text-decoration: none;
+}
+p a:hover {
+  text-decoration: underline;
+}

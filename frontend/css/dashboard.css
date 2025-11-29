@@ -1,0 +1,235 @@
+/* ===================== Global Styles ===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ===================== Navbar ===================== */
+.navbar {
+  background: linear-gradient(135deg, #4a90e2, #357abd);
+  color: #fff;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: slideDown 0.8s ease-out;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+.navbar .logo {
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.navbar a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s, transform 0.2s;
+  cursor: pointer;
+  position: relative;
+  z-index: 10;
+  display: block;
+  padding: 8px 12px;
+}
+
+.navbar a:hover {
+  color: #90e0ef;
+  transform: scale(1.05);
+}
+
+/* ===================== Container & Layout ===================== */
+.container {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+  padding: 40px 30px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
+
+/* ===================== Cards ===================== */
+.card, .scan-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.card:hover, .scan-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+  background: rgba(255, 255, 255, 1);
+}
+
+/* ===================== Form ===================== */
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #0077b6;
+  box-shadow: 0 0 8px rgba(0, 119, 182, 0.2);
+}
+
+textarea {
+  resize: none;
+  height: 80px;
+}
+
+/* ===================== Buttons ===================== */
+.btn {
+  background: linear-gradient(135deg, #4a90e2, #357abd);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+  animation: pulse 2.5s infinite;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #357abd, #2c5aa0);
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(74, 144, 226, 0.25);
+}
+
+/* ===================== Progress Bar ===================== */
+.progress-container {
+  margin-top: 15px;
+  width: 100%;
+  height: 12px;
+  background: #e0e0e0;
+  border-radius: 6px;
+  overflow: hidden;
+  display: none;
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #4a90e2, #357abd);
+  border-radius: 6px;
+  transition: width 0.4s ease-in-out;
+}
+
+/* ===================== Scan Cards ===================== */
+.scans-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.scan-card {
+  padding: 18px;
+  border-radius: 12px;
+  opacity: 0;
+  transform: scale(0.95) translateY(20px);
+  animation: popIn 0.6s forwards;
+}
+
+.scan-card h4 {
+  margin-bottom: 10px;
+}
+
+.scan-card a {
+  display: inline-block;
+  margin-top: 8px;
+  color: #0077b6;
+  font-weight: 500;
+}
+
+.scan-card a:hover {
+  text-decoration: underline;
+}
+
+.view-download-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 16px;
+  background: #0077b6;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.view-download-btn:hover {
+  background: #023e8a;
+  text-decoration: none;
+}
+
+/* ===================== Animations ===================== */
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0,119,182,0.6); }
+  70% { transform: scale(1.03); box-shadow: 0 0 0 15px rgba(0,119,182,0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0,119,182,0); }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ===================== Footer ===================== */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #0077b6;
+  color: #fff;
+  margin-top: 30px;
+  border-radius: 12px 12px 0 0;
+  font-weight: 500;
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Missing User - Scan Repo</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: 0 auto; }
+    .form-group { margin: 15px 0; }
+    label { display: block; margin-bottom: 5px; font-weight: bold; }
+    input, select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+    button { background: #0077b6; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; margin: 5px; }
+    button:hover { background: #023e8a; }
+    .result { margin: 20px 0; padding: 15px; border-radius: 4px; }
+    .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+    .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+  </style>
+</head>
+<body>
+  <h1>🔧 Add Missing User to Local Storage</h1>
+  
+  <div class="info">
+    <strong>Problem:</strong> The patient <code>chitti14065c1@gmail.com</code> exists in Firestore but not in local storage, so doctors can't search for them.
+  </div>
+  
+  <form id="addUserForm">
+    <div class="form-group">
+      <label for="userEmail">Email:</label>
+      <input type="email" id="userEmail" value="chitti14065c1@gmail.com" required>
+    </div>
+    
+    <div class="form-group">
+      <label for="userName">Name:</label>
+      <input type="text" id="userName" placeholder="Patient Name" required>
+    </div>
+    
+    <div class="form-group">
+      <label for="userRole">Role:</label>
+      <select id="userRole" required>
+        <option value="patient">Patient</option>
+        <option value="doctor">Doctor</option>
+      </select>
+    </div>
+    
+    <div class="form-group">
+      <label for="userUid">User ID (UID):</label>
+      <input type="text" id="userUid" placeholder="Firebase UID (optional)" />
+      <small>If you don't know the UID, we'll generate one</small>
+    </div>
+    
+    <button type="submit">Add User to Local Storage</button>
+    <button type="button" onclick="checkExistingUsers()">Check Existing Users</button>
+  </form>
+  
+  <div id="result"></div>
+  
+  <div id="existingUsers"></div>
+
+  <!-- Load scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/local-storage-service.js"></script>
+
+  <script>
+    function checkExistingUsers() {
+      const resultDiv = document.getElementById('existingUsers');
+      
+      if (!window.localStorageService) {
+        resultDiv.innerHTML = '<div class="error">Local Storage Service not available</div>';
+        return;
+      }
+      
+      const users = window.localStorageService.getAllUsers();
+      const scans = window.localStorageService.getAllScans();
+      
+      let html = '<h3>Current Local Storage Data:</h3>';
+      
+      html += '<h4>Users:</h4><ul>';
+      users.forEach(user => {
+        html += `<li><strong>${user.email}</strong> - ${user.name} (${user.role})</li>`;
+      });
+      html += '</ul>';
+      
+      html += '<h4>Scans:</h4><ul>';
+      scans.forEach(scan => {
+        html += `<li><strong>${scan.userEmail}</strong> - ${scan.title} (${scan.fileName})</li>`;
+      });
+      html += '</ul>';
+      
+      resultDiv.innerHTML = html;
+    }
+    
+    document.getElementById('addUserForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('userEmail').value;
+      const name = document.getElementById('userName').value;
+      const role = document.getElementById('userRole').value;
+      const uid = document.getElementById('userUid').value || generateUID();
+      
+      if (!window.localStorageService) {
+        showResult('Local Storage Service not available', 'error');
+        return;
+      }
+      
+      try {
+        const userData = {
+          uid: uid,
+          email: email,
+          name: name,
+          role: role
+        };
+        
+        window.localStorageService.saveUser(userData);
+        showResult(`✅ User added successfully!<br>
+          <strong>Email:</strong> ${email}<br>
+          <strong>Name:</strong> ${name}<br>
+          <strong>Role:</strong> ${role}<br>
+          <strong>UID:</strong> ${uid}`, 'success');
+        
+        // Check if there are scans for this user
+        const scans = window.localStorageService.getScansByUserId(uid);
+        if (scans.length > 0) {
+          showResult(`Found ${scans.length} existing scans for this user!`, 'info');
+        }
+        
+      } catch (error) {
+        showResult(`❌ Error adding user: ${error.message}`, 'error');
+      }
+    });
+    
+    function generateUID() {
+      return 'user_' + Date.now().toString(36) + Math.random().toString(36).substr(2);
+    }
+    
+    function showResult(message, type) {
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerHTML = `<div class="${type}">${message}</div>`;
+    }
+    
+    // Load existing users on page load
+    window.addEventListener('load', function() {
+      setTimeout(checkExistingUsers, 500);
+    });
+  </script>
+</body>
+</html>

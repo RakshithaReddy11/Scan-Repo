@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scan Repo - Patient Dashboard</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- CSS File -->
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <header class="navbar">
+    <div class="logo">🩺 Scan Repo</div>
+    <nav>
+      <ul>
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="profile.html" id="profileBtn">Profile</a></li>
+        <li><a href="#" id="logoutBtn">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== Main Content ===== -->
+  <main class="container animated-container">
+
+    <!-- Upload Section -->
+    <section class="card upload-card">
+      <h2>📤 Upload a New Scan</h2>
+
+      <form id="uploadForm">
+
+        <!-- File Input -->
+        <div class="form-group">
+          <label for="scanFile">Select File (JPG, PNG, PDF)</label>
+          <input type="file" id="scanFile" accept=".jpg,.jpeg,.png,.pdf" required />
+          <small style="color: #666; font-size: 0.9em;">Supported formats: JPG, JPEG, PNG, PDF (Max size: 10MB)</small>
+        </div>
+
+        <!-- Title -->
+        <div class="form-group">
+          <label for="scanTitle">Scan Title</label>
+          <input type="text" id="scanTitle" placeholder="e.g., Chest X-Ray - Jan 2025" required />
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label for="scanDescription">Description</label>
+          <textarea id="scanDescription" placeholder="Write details about this scan..."></textarea>
+        </div>
+
+        <!-- Date Uploaded -->
+        <div class="form-group">
+          <label for="scanDate">Date Uploaded</label>
+          <input type="date" id="scanDate" required />
+        </div>
+
+        <!-- Hospital Name -->
+        <div class="form-group">
+          <label for="hospitalName">Hospital Name</label>
+          <input type="text" id="hospitalName" placeholder="e.g., City General Hospital" required />
+        </div>
+
+        <!-- Upload Button -->
+        <button type="submit" class="btn">Upload Scan</button>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+          <div id="uploadProgress" class="progress-bar"></div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Scans Section -->
+    <section class="card scans-card">
+      <h2>📑 My Uploaded Scans</h2>
+
+      <div id="scansList" class="scans-grid">
+        <!-- Scans will be loaded dynamically here -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <p>&copy; 2025 Scan Repo. Designed for Hospitals & Patients</p>
+  </footer>
+
+  <!-- ===== Firebase SDKs ===== -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+
+  <!-- JS File -->
+  <script src="js/config.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/local-storage-service.js"></script>
+  <script src="js/dashboard.js"></script>
+  
+</body>
+</html>

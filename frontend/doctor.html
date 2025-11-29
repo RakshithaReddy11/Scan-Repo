@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html ng-app="doctorApp">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Dashboard - Scan Repo</title>
+<link rel="stylesheet" href="css/doctor.css">
+
+<!-- AngularJS -->
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+<!-- Firebase v8 -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<!-- Firebase config & doctor JS -->
+<script src="js/config.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/local-storage-service.js"></script>
+<script src="js/doctor.js"></script>
+</head>
+<body ng-controller="DoctorCtrl">
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-brand">
+            <h2>🏥 Scan Repo - Doctor Portal</h2>
+        </div>
+        <div class="nav-menu">
+            <a href="profile.html" class="nav-link">👤 Profile</a>
+            <a href="#" onclick="logout()" class="nav-link">🚪 Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="dashboard-container">
+    <h2>Doctor Dashboard</h2>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <input type="text" ng-model="searchQuery" placeholder="Enter Patient Email or ID">
+        <button ng-click="searchPatient()">Search</button>
+    </div>
+
+    <!-- Optional: Date Filter -->
+    <div class="date-filter">
+        <label>From: <input type="date" ng-model="fromDate"></label>
+        <label>To: <input type="date" ng-model="toDate"></label>
+    </div>
+
+    <!-- Scan Cards -->
+    <div class="scan-cards" ng-if="patientScans.length > 0">
+        <h3>Scan History for {{ patientName || 'Patient' }}</h3>
+        <div style="margin-bottom: 15px;">
+            <button onclick="downloadAllPatientFiles()" style="background: #0077b6; color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer;">
+                📥 Download All Files for {{ patientName }}
+            </button>
+            <button onclick="window.open('file-manager.html', '_blank')" style="background: #28a745; color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; margin-left: 10px;">
+                📁 Open File Manager
+            </button>
+        </div>
+        <div class="card" ng-repeat="scan in patientScans | filter:customDateFilter" ng-class="'fade-in'">
+            <h4 ng-if="scan.name.includes('.pdf')">📄 {{ scan.name }}</h4>
+            <h4 ng-if="!scan.name.includes('.pdf')">🖼️ {{ scan.name }}</h4>
+            <p><strong>Date:</strong> {{ scan.date | date:'mediumDate' }}</p>
+            <p ng-if="scan.description"><strong>Description:</strong> {{ scan.description }}</p>
+            <p ng-if="scan.hospitalName"><strong>Hospital:</strong> {{ scan.hospitalName }}</p>
+            <p ng-if="scan.scanDate"><strong>Scan Date:</strong> {{ scan.scanDate }}</p>
+            <a href="#" ng-click="downloadScan(scan)" class="view-btn">View / Download</a>
+        </div>
+    </div>
+
+    <!-- Creative "no history" message -->
+    <div class="no-history" ng-if="patientScans.length == 0 && searched">
+        <div class="card fade-in">
+            <h3 ng-if="patientName">📂 No Scan History Found!</h3>
+            <h3 ng-if="!patientName">🔍 Patient Not Found!</h3>
+            <p ng-if="patientName">This patient hasn't uploaded any scans yet. Encourage them to start! 🚀</p>
+            <p ng-if="!patientName">No patient found with that email. Please check the email address and try again. 🔍</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

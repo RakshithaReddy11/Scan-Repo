@@ -1,0 +1,40 @@
+{
+  "name": "scan-repo",
+  "version": "1.0.0",
+  "description": "A medical scan management system for hospitals and patients",
+  "main": "index.js",
+  "scripts": {
+    "start": "cd frontend && python -m http.server 8000",
+    "dev": "cd frontend && python -m http.server 8000",
+    "build": "echo 'No build process needed for static site'",
+    "test": "echo 'No tests specified'"
+  },
+  "keywords": [
+    "medical",
+    "scan",
+    "management",
+    "firebase",
+    "healthcare",
+    "hospital"
+  ],
+  "author": "Scan Repo Team",
+  "license": "MIT",
+  "dependencies": {
+    "firebase": "^8.10.1",
+    "angular": "^1.8.2"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/scan-repo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/scan-repo/issues"
+  },
+  "homepage": "https://github.com/your-username/scan-repo#readme"
+}
+
+

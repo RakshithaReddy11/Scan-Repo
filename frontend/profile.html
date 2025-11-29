@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile - Scan Repo</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- CSS File -->
+  <link rel="stylesheet" href="css/dashboard.css" />
+  
+  <style>
+    .profile-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .profile-card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+    
+    .profile-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .profile-avatar {
+      width: 100px;
+      height: 100px;
+      background: #0077b6;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 2rem;
+      color: white;
+    }
+    
+    .profile-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    
+    .info-item {
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+    
+    .info-label {
+      font-weight: 600;
+      color: #666;
+      margin-bottom: 5px;
+    }
+    
+    .info-value {
+      color: #333;
+      font-size: 1.1rem;
+    }
+    
+    .back-btn {
+      background: #0077b6;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+    
+    .back-btn:hover {
+      background: #023e8a;
+    }
+    
+    @media (max-width: 768px) {
+      .profile-info {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Navbar ===== -->
+  <header class="navbar">
+    <div class="logo">🩺 Scan Repo</div>
+    <nav>
+      <ul>
+        <li><a href="#" id="dashboardBtn">Dashboard</a></li>
+        <li><a href="profile.html" class="active">Profile</a></li>
+        <li><a href="#" id="logoutBtn">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== Main Content ===== -->
+  <main class="profile-container">
+    <a href="#" id="backToDashboardBtn" class="back-btn">← Back to Dashboard</a>
+    
+    <div class="profile-card">
+      <div class="profile-header">
+        <div class="profile-avatar" id="profileAvatar">👤</div>
+        <h1>Profile Information</h1>
+      </div>
+      
+      <div class="profile-info" id="profileInfo">
+        <div class="info-item">
+          <div class="info-label">Email</div>
+          <div class="info-value" id="userEmail">Loading...</div>
+        </div>
+        
+        <div class="info-item">
+          <div class="info-label">Name</div>
+          <div class="info-value" id="userName">Loading...</div>
+        </div>
+        
+        <div class="info-item">
+          <div class="info-label">Role</div>
+          <div class="info-value" id="userRole">Loading...</div>
+        </div>
+        
+        <div class="info-item">
+          <div class="info-label">Account Created</div>
+          <div class="info-value" id="accountCreated">Loading...</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <p>&copy; 2025 Scan Repo. Designed for Hospitals & Patients</p>
+  </footer>
+
+  <!-- ===== Firebase SDKs ===== -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+
+  <!-- JS File -->
+  <script src="js/config.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/local-storage-service.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
